@@ -7,7 +7,7 @@
 <meta name="description" content="Travel discovery for Indian passport holders: visa hassle vs. what your rupee buys.">
 <style>
   :root { color-scheme: dark; }
-  body { background: #020617; color: #f1f5f9; }
+  body { background: #1f2023; color: #e8eaed; }
   .gutter {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -15,6 +15,17 @@
   .tnum { font-variant-numeric: tabular-nums; }
 </style>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  // Palette from the reference: neutral charcoal greys, blue accent,
+  // legend colors green (no visa), yellow (on arrival), blue (e-Visa), grey (full visa), red (refusals).
+  tailwind.config = { theme: { extend: { colors: {
+    slate:   { 50:"#f8f9fa",100:"#e8eaed",200:"#dadce0",300:"#bdc1c6",400:"#9aa0a6",500:"#80868b",600:"#5f6368",700:"#4a4d51",800:"#3c4043",900:"#2a2b2e",950:"#1f2023" },
+    emerald: { 300:"#81c995",400:"#5bb974",500:"#34a853",900:"#133a22",950:"#0f2a19" },
+    amber:   { 300:"#fdd663",400:"#fcc934",500:"#fbbc04" },
+    blue:    { 300:"#aecbfa",400:"#8ab4f8",500:"#4c8df6",600:"#1a73e8" },
+    rose:    { 300:"#f6aea9",400:"#f28b82",500:"#ea4335",900:"#4a1c18",950:"#2c1412" }
+  } } } };
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
@@ -101,6 +112,13 @@
   };
 
   const BASE_DAILY_INR = 3500;
+  const TIER_PILL = {
+    1: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30",
+    2: "bg-amber-500/10 text-amber-400 border border-amber-500/30",
+    3: "bg-blue-500/10 text-blue-400 border border-blue-500/30",
+    4: "bg-slate-500/15 text-slate-300 border border-slate-500/40",
+    5: "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+  };
   const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
   const refusalText = (c) =>
     c.refusal !== null ? `${c.refusal}%` : c.tierScore === 1 ? "No visa needed" : "Not published";
@@ -140,8 +158,8 @@
     const savings = westTotal - altTotal;
 
     const tabClass = (tab) =>
-      `px-3.5 py-1.5 rounded-md text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
-        activeTab === tab ? "bg-emerald-500 text-slate-950 font-semibold" : "text-slate-400 hover:text-white"
+      `px-3.5 py-1.5 rounded-md text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+        activeTab === tab ? "bg-blue-500 text-white font-semibold" : "text-slate-400 hover:text-white"
       }`;
 
     return (
@@ -152,7 +170,7 @@
           <header className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold tracking-widest text-emerald-400">INDIA PASSPORT EDITION</span>
+                <span className="text-xs font-semibold tracking-widest text-blue-400">INDIA PASSPORT EDITION</span>
                 <span className="px-2 py-0.5 rounded-full text-xs text-slate-300 bg-slate-800 border border-slate-700">
                   {COUNTRIES.length} Countries Mapped
                 </span>
@@ -209,7 +227,7 @@
                     step="5000"
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
-                    className="w-full accent-emerald-500 cursor-pointer"
+                    className="w-full accent-blue-500 cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-slate-500">
                     <span>₹25k</span><span>₹2L</span><span>₹4L+</span>
@@ -229,7 +247,7 @@
                     step="1"
                     value={days}
                     onChange={(e) => setDays(Number(e.target.value))}
-                    className="w-full accent-emerald-500 cursor-pointer"
+                    className="w-full accent-blue-500 cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-slate-500">
                     <span>3 Days</span><span>10 Days</span><span>21 Days</span>
@@ -250,7 +268,7 @@
                     id="friction"
                     value={maxFriction}
                     onChange={(e) => setMaxFriction(Number(e.target.value))}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
                   >
                     <option value={1}>No Visa (Just Show Up)</option>
                     <option value={2}>No Visa + On Arrival</option>
@@ -262,7 +280,7 @@
 
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm text-slate-300">
-                  Showing <span className="font-semibold text-emerald-400 tnum">{filteredCountries.filter(c => c.withinBudget).length}</span> destinations
+                  Showing <span className="font-semibold text-blue-400 tnum">{filteredCountries.filter(c => c.withinBudget).length}</span> destinations
                   within your {inr(budget)} budget ({days} days, excl. flights)
                 </p>
                 <p className="text-xs text-slate-500">1.0x = Average Indian travel daily spend (~₹3,500/day)</p>
@@ -275,7 +293,7 @@
                     key={c.name}
                     className={`rounded-xl border p-5 flex flex-col gap-4 transition ${
                       c.withinBudget
-                        ? "bg-slate-900/90 border-slate-800 hover:border-emerald-500/50"
+                        ? "bg-slate-900/90 border-slate-800 hover:border-blue-500/60"
                         : "bg-slate-950/50 border-slate-900 opacity-55"
                     }`}
                   >
@@ -285,11 +303,7 @@
                         <p className="text-xs text-slate-500">{c.region}</p>
                       </div>
                       <span
-                        className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold ${
-                          c.tierScore <= 3
-                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                            : "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                        }`}
+                        className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold ${TIER_PILL[c.tierScore]}`}
                       >
                         {c.tier}
                       </span>
@@ -366,7 +380,7 @@
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-5 sm:p-6 flex flex-col gap-4">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-semibold tracking-widest text-emerald-400">SMART VISA-TO-VALUE SWAP</span>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 tnum">
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold tnum ${TIER_PILL[altObj.tierScore]}`}>
                       {altObj.tier}
                     </span>
                   </div>
